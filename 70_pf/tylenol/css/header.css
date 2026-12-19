@@ -15,7 +15,12 @@
     background: transparent;
     z-index: 1000;
     /* 오버레이(1001)보다 낮지만 섹션(1)보다는 높게 */
+    pointer-events: none; /* 헤더 빈 공간에서도 아래 페이지가 휠·터치를 받도록 */
+}
 
+.header .logo,
+.header .menu-icon {
+    pointer-events: auto;
 }
 
 .header-container {
@@ -58,6 +63,7 @@
 }
 
 .side-nav {
+    box-sizing: border-box; /* padding 때문에 화면 밖으로 밀리지 않도록 */
     width: 100%;
     height: 100%;
     background: var(--white);
@@ -171,6 +177,55 @@
 }
 
 
+
+/* 모바일: 하위 메뉴를 마우스 hover 없이 항상 보이게 (터치 화면 대응) */
+@media (max-width: 767px) {
+    .side-nav {
+        overflow-y: auto;
+        overflow-x: hidden;
+        justify-content: flex-start;
+        border-radius: 0;
+    }
+
+    .nav-header {
+        margin: 20px 10px 0;
+    }
+
+    .nav-list {
+        margin-bottom: 40px;
+    }
+
+    .nav-list>li>a {
+        margin-left: 10px;
+        margin-top: 20px;
+        font-size: 2.2rem;
+    }
+
+    .sub-list {
+        position: static;
+        opacity: 1;
+        pointer-events: auto;
+        width: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 16px;
+        margin-left: 10px;
+        padding: 0 10px 6px;
+        font-size: 1.5rem;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .sub-list>li>a {
+        padding-top: 8px;
+    }
+
+    .pill {
+        right: -120px;
+        bottom: -40px;
+        width: 260px;
+    }
+}
 
 /* tablet */
 @media (min-width: 768px) {

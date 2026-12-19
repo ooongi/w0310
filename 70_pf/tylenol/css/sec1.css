@@ -4,58 +4,45 @@
 /* 공통, 모바일 포함 */
 body {
     width: 100%;
-    height: 100vh;
     overflow-x: hidden;
     position: relative;
-
 }
 
 #sec1 {
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
     overflow: hidden;
 }
 
-
+/* 가로 슬라이드는 Swiper 플러그인이 담당 (script/all.js) */
 .sec1_slider {
-    display: flex;
-    overflow-x: auto;
-    scroll-behavior: smooth;
-    scroll-snap-type: x mandatory;
-    /* <-- 추가 */
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    /* Firefox */
-    -ms-overflow-style: none;
-    /* IE */
+    width: 100%;
+    height: 100%;
 }
 
-.sec1_slider::-webkit-scrollbar {
-    display: none;
+.sec1_slider .swiper-slide {
+    height: 100%;
 }
 
-.sec1_slider>.sec1_container_1,
-.sec1_slider>.sec1_container_2,
-.sec1_slider>.sec1_container_3 {
-    flex: 0 0 100vw;
-    min-width: 100vw;
-    height: 100vh;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+/* 슬라이드 표시 점 (Swiper pagination) */
+.sec1_slider .swiper-pagination-bullet-active {
+    background: var(--red);
+}
+
+.sec1_container_3 .swiper-pagination-bullet-active {
+    background: var(--white);
 }
 
 /* container1 */
 .sec1_container_1 {
-    flex: 0 0 100vw;
     display: flex;
-    height: 100vh;
+    height: 100%;
     color: var(--red);
     background: var(--white);
 }
 
 .sec1_container_1>div {
     position: relative;
-    flex: 0 0 100vw;
+    flex: 0 0 100%;
 }
 
 .sec1_container_1 .img_1,
@@ -93,14 +80,14 @@ body {
 
 }
 
-.sec1_container_2 .img_1.active {
+.sec1_container_2.swiper-slide-active .img_1 {
     opacity: 1;
     transform: translateX(0) rotate(15deg);
     transition: all 0.6s ease;
 
 }
 
-.sec1_container_3 .img_1.active {
+.sec1_container_3.swiper-slide-active .img_1 {
     opacity: 1;
     transform: translateX(0) rotate(15deg);
     transition: all 0.6s ease;
@@ -148,31 +135,29 @@ body {
 
 /* container2 */
 .sec1_container_2 {
-    flex: 0 0 100vw;
     display: flex;
-    height: 100vh;
+    height: 100%;
     color: var(--red);
     background: var(--yellow);
 }
 
 .sec1_container_2>div {
     position: relative;
-    flex: 0 0 100vw;
+    flex: 0 0 100%;
 
 }
 
 /* container3 */
 .sec1_container_3 {
-    flex: 0 0 100vw;
     display: flex;
-    height: 100vh;
+    height: 100%;
     color: var(--white);
     background: var(--blue);
 }
 
 .sec1_container_3>div {
     position: relative;
-    flex: 0 0 100vw;
+    flex: 0 0 100%;
 
 }
 

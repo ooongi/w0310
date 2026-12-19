@@ -251,16 +251,20 @@ body {
 /* 컨텐츠마다 그리드 조절 */
 /* 두통 원인 */
 .right_container.what_headache {
-    grid-template-rows: repeat(5, minmax(0, 1fr));
     grid-template-columns: repeat(1, minmax(0, 1fr));
 }
 
-/* 두통 완화법 */
-.right_container.head_soultion {
+/* 두통 완화법 (클래스명 오타 head_soultion → head_solution 수정) */
+.right_container.head_solution {
     display: grid;
     row-gap: 10px;
     column-gap: 10px;
     flex-shrink: 0;
+}
+
+/* 한 줄 전체 차지 */
+.wide {
+    grid-column: 1 / -1;
 }
 
 /* scroll motion */
@@ -363,6 +367,16 @@ body {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         padding-top: 40px;
     }
+
+    .right_container.head_solution {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding-top: 40px;
+    }
+
+    .guide_right {
+        flex: 1;
+        min-width: 0;
+    }
 }
 
 /* desktop */
@@ -425,12 +439,8 @@ body {
         /* 세로 2줄 고정 */
     }
 
-    .right_container.head_soultion {
+    .right_container.head_solution {
         grid-template-columns: repeat(3, 1fr);
-    }
-
-    .wide {
-        grid-column: span 3; /* 가로 3칸 전체 차지 */
     }
 
     .tabs a {
