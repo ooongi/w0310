@@ -4,7 +4,7 @@
 /* 푸터 섹션 스타일 */
 
 .footer-section {
-    width: 100vw;
+    width: 100%;
     display: flex;
 }
 
@@ -26,16 +26,21 @@ footer {
 
 .footer_menu {
     display: flex;
-    gap: 10px;
-    padding: 20px 50px;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    padding: 20px;
     font-weight: 700;
+}
+
+.footer_menu a {
+    white-space: nowrap; /* 모바일에서 글자 단위로 줄바꿈되는 문제 */
 }
 
 .info {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    padding: 30px 50px;
+    padding: 30px 20px;
     width: 100%;
     align-items: center;
 }
@@ -69,6 +74,14 @@ footer {
 }
 
 @media (min-width: 768px) {
+    .footer_menu {
+        padding: 20px 50px;
+    }
+
+    .info {
+        padding: 30px 50px;
+    }
+
     .logo2 {
         margin-bottom: 50px;
     }

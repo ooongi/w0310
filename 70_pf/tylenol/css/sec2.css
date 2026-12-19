@@ -1,183 +1,398 @@
 @charset "utf-8";
 @import url(reset.css);
 
+/*
+  section2
+  - 3단계 장면 전환은 Swiper(fade) 플러그인이 담당 (script/all.js)
+  - 단계에 따라 #section2 에 step-0 / step-1 / step-2 클래스가 붙고,
+    배경(#bg)과 제품(#product)의 위치는 아래 CSS에서 화면 크기별로 지정
+*/
+
 #section2 {
     position: relative;
     width: 100%;
-    min-height: 100vh;
+    overflow: hidden;
+}
+
+.section2_wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.sec2_steps {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
 }
 
 /* background */
 #bg {
     z-index: 0;
     position: absolute;
-    top: 0;
+    left: 0;
     right: 0;
-    width: 50vw;
-    height: 100vh;
+    bottom: 0;
+    width: 100%;
+    height: 34%;
     background-color: var(--red);
-    transition: 0.3s ease;
 }
 
 /* product */
 #product {
+    z-index: 1;
     position: absolute;
-    top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
-    width: 400px;
-    transition: 0.3s ease;
+    bottom: 7%;
+    width: min(220px, 28vh);
+    transform: translateX(-50%);
+}
+
+#bg,
+#product {
+    transition: all 0.8s ease;
+}
+
+/* 단계별 배경 · 제품 (모바일) */
+#section2.step-1 #bg {
+    border-radius: 200px;
+    transform: scale(0.6, 0.7);
+}
+
+#section2.step-1 #product {
+    filter: drop-shadow(15px 15px 15px rgba(0, 0, 0, 0.4));
+}
+
+#section2.step-2 #bg {
+    opacity: 0;
+}
+
+#section2.step-2 #product {
+    opacity: 0;
+    transform: translateX(-50%) translateY(40px);
+}
+
+/* 텍스트 공통 (모바일) */
+#first,
+#second,
+#third {
+    position: absolute;
+    top: 110px;
+    left: 20px;
+    right: 20px;
 }
 
 /* page 1 */
-#first {
-    display: block;
-    position: absolute;
-    top: 50%;
-    left: 10%;
-    transform: translateY(-50%);
-    opacity: 0;
-    pointer-events: none;
-}
-
 #first h3 {
-    font-size: 60px;
+    font-size: 2.4rem;
     line-height: normal;
     font-weight: 700;
 }
 
 #first h2 {
-    font-size: 80px;
+    font-size: 4.4rem;
     font-weight: 700;
     line-height: normal;
     color: var(--red);
-    margin-bottom: 30px;
+    margin-bottom: 16px;
 }
 
 #first p {
-    font-size: 20px;
-    margin-bottom: 30px;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
 }
 
 #first .tag {
     display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
     text-align: center;
 }
 
 #first .tag span {
-    font-size: 14px;
-    line-height: 1;
-}
-
-#first .tag span {
     display: inline-block;
+    font-size: 1.3rem;
+    line-height: 1;
     padding: 9px 10px;
     border: 1px solid #999;
     border-radius: 20px;
-    margin-right: 8px;
 }
 
 /* page 2 */
-#second {
-    display: block;
-    position: absolute;
-    top: 50%;
-    left: 10%;
-    transform: translateY(-50%);
-    opacity: 0;
-    pointer-events: none;
-}
-
 #second h2 {
-    font-size: 56px;
+    font-size: 2.8rem;
     font-weight: 700;
     line-height: normal;
-    margin-bottom: 56px;
+    margin-bottom: 20px;
 }
 
 #second h2 span {
     color: var(--red);
 }
 
-#second p {
-    font-size: 20px;
-}
-
-#second .image {
-    width: 87px;
-    height: 87px;
-    margin-right: 24px;
-}
-
 #second>div {
     display: flex;
     align-items: center;
-    margin-bottom: 50px;
+    margin-bottom: 18px;
+}
+
+#second .image {
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+    margin-right: 14px;
+}
+
+#second h3 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+}
+
+#second p {
+    font-size: 1.3rem;
+}
+
+/* 좁은 화면에서는 강제 줄바꿈 해제 */
+#second p br,
+#third>p br {
+    display: none;
 }
 
 /* page 3 */
-#third {
-    display: block;
-    position: absolute;
-    top: 50%;
-    left: 10%;
-    transform: translateY(-50%);
-    opacity: 0;
-    pointer-events: none;
-}
-
 #third h2 {
-    font-size: 56px;
+    font-size: 2.8rem;
     font-weight: 700;
     line-height: normal;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
 }
 
 #third>p {
-    font-size: 20px;
-    margin-bottom: 50px;
+    font-size: 1.3rem;
+    margin-bottom: 24px;
 }
 
 #third>div {
-    display: flex;
-    flex-wrap: wrap;
-    width: 800px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px 8px;
+    width: 100%;
 }
 
 #third>div>div {
-    margin: 0 24px 36px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 #third .circle {
-    width: 135px;
-    height: 135px;
+    width: 60px;
+    height: 60px;
     background: var(--red);
     border-radius: 50%;
-    padding: 30px;
-    margin-bottom: 10px;
+    padding: 12px;
+    margin-bottom: 6px;
 }
 
 #third>div>div p {
     text-align: center;
-    font-size: 16px;
+    font-size: 1.2rem;
     font-weight: 500;
+    line-height: 1.3;
+    word-break: keep-all;
 }
 
-/* for animation */
-html, body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    overflow: hidden; /* 기본 스크롤 막기 */
+/* tablet */
+@media (min-width: 768px) {
+    #bg {
+        height: 38%;
+    }
+
+    #product {
+        bottom: 6%;
+        width: min(300px, 30vh);
+    }
+
+    #section2.step-1 #bg {
+        border-radius: 260px;
+        transform: scale(0.5, 0.6);
+    }
+
+    #first,
+    #second,
+    #third {
+        top: 130px;
+        left: 6%;
+        right: 6%;
+    }
+
+    #first h3 {
+        font-size: 4rem;
+    }
+
+    #first h2 {
+        font-size: 6.4rem;
+        margin-bottom: 24px;
+    }
+
+    #first p {
+        font-size: 2rem;
+        margin-bottom: 24px;
+    }
+
+    #first .tag span {
+        font-size: 1.4rem;
+    }
+
+    #second h2 {
+        font-size: 4.4rem;
+        margin-bottom: 32px;
+    }
+
+    #second>div {
+        margin-bottom: 30px;
+    }
+
+    #second .image {
+        flex-basis: 70px;
+        width: 70px;
+        height: 70px;
+        margin-right: 24px;
+    }
+
+    #second h3 {
+        font-size: 2rem;
+    }
+
+    #second p {
+        font-size: 1.7rem;
+    }
+
+    #second p br,
+    #third>p br {
+        display: inline;
+    }
+
+    #third h2 {
+        font-size: 4.4rem;
+        margin-bottom: 20px;
+    }
+
+    #third>p {
+        font-size: 1.7rem;
+        margin-bottom: 40px;
+    }
+
+    #third>div {
+        grid-template-columns: repeat(4, 110px);
+        gap: 24px;
+    }
+
+    #third .circle {
+        width: 110px;
+        height: 110px;
+        padding: 24px;
+        margin-bottom: 10px;
+    }
+
+    #third>div>div p {
+        font-size: 1.6rem;
+    }
 }
 
-#bg, #product, #first, #second, #third {
-    transition: all 0.8s ease;
-}
+/* desktop : 원래 디자인 (오른쪽 빨간 배경 + 가운데 제품) */
+@media (min-width: 1200px) {
+    #bg {
+        top: 0;
+        left: auto;
+        right: 0;
+        bottom: auto;
+        width: 50%;
+        height: 100%;
+    }
 
-#first.active,
-#second.active,
-#third.active {
-    opacity: 1;
-    pointer-events: auto;
+    #product {
+        top: 50%;
+        bottom: auto;
+        left: 50%;
+        width: 400px;
+        transform: translate(-50%, -50%);
+    }
+
+    #section2.step-1 #bg {
+        border-radius: 260px;
+        transform: scale(0.4, 0.5);
+    }
+
+    #section2.step-1 #product {
+        transform: translate(-5%, -5%);
+        filter: drop-shadow(30px 30px 30px rgba(0, 0, 0, 0.5));
+    }
+
+    #section2.step-2 #product {
+        opacity: 1;
+        transform: translate(60%, -60%);
+    }
+
+    #first,
+    #second,
+    #third {
+        top: 50%;
+        left: 10%;
+        right: auto;
+        transform: translateY(-50%);
+    }
+
+    #first h3 {
+        font-size: 6rem;
+    }
+
+    #first h2 {
+        font-size: 8rem;
+        margin-bottom: 30px;
+    }
+
+    #first p {
+        font-size: 2rem;
+        margin-bottom: 30px;
+    }
+
+    #second h2 {
+        font-size: 5.6rem;
+        margin-bottom: 56px;
+    }
+
+    #second>div {
+        margin-bottom: 50px;
+    }
+
+    #second .image {
+        flex-basis: 87px;
+        width: 87px;
+        height: 87px;
+    }
+
+    #second p {
+        font-size: 2rem;
+    }
+
+    #third h2 {
+        font-size: 5.6rem;
+    }
+
+    #third>p {
+        font-size: 2rem;
+        margin-bottom: 50px;
+    }
+
+    #third>div {
+        grid-template-columns: repeat(4, 135px);
+        gap: 36px 34px;
+    }
+
+    #third .circle {
+        width: 135px;
+        height: 135px;
+        padding: 30px;
+    }
 }
